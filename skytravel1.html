@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silver Sky Tourism | Your Journey. Our Commitment. Worldwide.</title>
+<style>
+:root {
+  /* Brand Palette */
+  --brand-taupe: #7E7D75;
+  --brand-sky: #149AD6;
+  --brand-gold: #F3C844;
+  
+  /* Derived Tones */
+  --brand-sky-dark: #0d73a1;
+  --brand-sky-light: rgba(20, 154, 214, 0.08);
+  --text-dark: #242526;
+  --text-light: #606266;
+  --bg-light: #F9F9F8;
+  
+  /* Layout Constants */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 20px rgba(0,0,0,0.04);
+  --shadow-md: 0 12px 30px -10px rgba(126, 125, 117, 0.2);
+  --max-width: 1200px;
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: var(--text-dark);
+  background: #fff;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Reusable Components */
+.btn {
+  background: var(--brand-sky);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20, 154, 214, 0.3);
+}
+
+.btn:hover {
+  background: var(--brand-sky-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(20, 154, 214, 0.4);
+}
+
+.btn-accent {
+  background: var(--brand-gold);
+  color: var(--text-dark);
+  box-shadow: 0 4px 14px rgba(243, 200, 68, 0.3);
+}
+
+.btn-accent:hover {
+  background: #e0b42f;
+  box-shadow: 0 6px 20px rgba(243, 200, 68, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Sections */
+.section {
+  padding: 100px 0;
+}
+
+.section-bg {
+  background: var(--bg-light);
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--brand-taupe);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+
+.section-title p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(126, 125, 117, 0.15);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo-img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--brand-taupe);
+  transition: color 0.2s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: var(--brand-sky);
+  transition: width 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--brand-sky);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* Currency Info Tag */
+.currency-indicator {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  background: var(--bg-light);
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(126, 125, 117, 0.15);
+  font-weight: 600;
+}
+
+/* --- HERO SECTION (UAE ALIGNED) --- */
+.hero {
+  margin-top: 80px;
+  position: relative;
+  height: 90vh;
+  min-height: 720px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  /* Switched to premium UAE backdrop */
+  background: url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Enhanced luxury gradient darkening back drops slightly more to counter skyline light reflections */
+  background: linear-gradient(135deg, rgba(28, 29, 30, 0.9) 0%, rgba(28, 29, 30, 0.6) 50%, rgba(28, 29, 30, 0.35) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -1.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 span.gold-text {
+  color: var(--brand-gold);
+}
+
+.hero p {
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  color: rgba(255, 255, 255, 0.95);
+  margin-bottom: 44px;
+  font-weight: 400;
+  white-space: nowrap; 
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
+}
+
+.search-box {
+  background: #fff;
+  padding: 8px 8px 8px 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  max-width: 700px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  background: transparent;
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  font-weight: 500;
+}
+
+.search-box input:focus {
+  outline: none;
+}
+
+.search-box input::placeholder {
+  color: #a0a4ab;
+}
+
+.search-box .btn {
+  padding: 16px 36px;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+/* Trending Destinations */
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.dest-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  height: 320px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dest-card:hover img {
+  transform: scale(1.08);
+}
+
+.dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(36, 37, 38, 0.85), transparent 60%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px;
+  color: #fff;
+  transition: var(--transition);
+}
+
+.dest-overlay h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.dest-overlay span {
+  font-size: 0.9rem;
+  color: var(--brand-gold);
+  font-weight: 600;
+}
+
+.see-all-wrapper {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.see-all {
+  color: var(--brand-sky);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.see-all:hover {
+  color: var(--brand-sky-dark);
+  gap: 12px;
+}
+
+/* --- TOURS SLIDER --- */
+.trips-slider-container {
+  overflow: hidden;
+  position: relative;
+  padding: 10px 0;
+  margin-bottom: 30px;
+}
+
+.trips-grid {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.trip-card {
+  flex: 0 0 calc((100% - 60px) / 3); 
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid rgba(126, 125, 117, 0.1);
+}
+
+.trip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(20, 154, 214, 0.3);
+}
+
+.trip-img {
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+
+.trip-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trip-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--brand-gold);
+  color: var(--text-dark);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.trip-body {
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trip-meta {
+  display: flex;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  font-weight: 500;
+  justify-content: center;
+}
+
+.trip-meta span:first-child {
+  color: var(--brand-sky);
+}
+
+.trip-body h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  line-height: 1.4;
+  color: var(--text-dark);
+  min-height: 64px;
+  max-width: 90%;
+}
+
+.price {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--brand-taupe);
+  border-top: 1px solid rgba(126, 125, 117, 0.1);
+  padding-top: 14px;
+  width: 100%;
+}
+
+.price span {
+  font-size: 0.85rem;
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+.slider-bottom-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.slider-arrow {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(126, 125, 117, 0.15);
+  color: var(--brand-taupe);
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: var(--transition);
+  user-select: none;
+}
+
+.slider-arrow:hover {
+  background: var(--brand-sky);
+  color: #fff;
+  border-color: var(--brand-sky);
+  box-shadow: 0 6px 16px rgba(20, 154, 214, 0.35);
+  transform: translateY(-1px);
+}
+
+.slider-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(126, 125, 117, 0.3);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--brand-sky);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Promo Banner */
+.banner {
+  background: linear-gradient(135deg, var(--brand-taupe), #4d4c47);
+  color: #fff;
+  padding: 80px 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -20%;
+  width: 300px;
+  height: 300px;
+  background: rgba(20, 154, 214, 0.15);
+  border-radius: 50%;
+  filter: blur(50px);
+}
+
+.banner h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.banner h2 span {
+  color: var(--brand-gold);
+}
+
+.banner p {
+  opacity: 0.9;
+  font-size: 1.1rem;
+  margin-bottom: 32px;
+}
+
+/* Top Attractions */
+.attr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.attr-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  border: 1px solid rgba(126, 125, 117, 0.08);
+}
+
+.attr-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(126, 125, 117, 0.12);
+}
+
+.attr-card img {
+  height: 140px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.attr-card h4 {
+  padding: 14px 14px 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.attr-card p {
+  padding: 0 14px 14px;
+  font-size: 0.85rem;
+  color: var(--brand-sky);
+  font-weight: 600;
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(126, 125, 117, 0.1);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--brand-sky);
+  box-shadow: var(--shadow-md);
+}
+
+.service-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--brand-sky-light);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  transition: var(--transition);
+}
+
+.service-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--brand-sky);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: var(--transition);
+}
+
+.service-card:hover .service-icon {
+  background: var(--brand-sky);
+}
+
+.service-card:hover .service-icon svg {
+  stroke: #fff;
+}
+
+.service-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--brand-taupe);
+}
+
+.service-card p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Partners */
+.partners {
+  background: #fff;
+  padding: 60px 0;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  border-top: 1px solid rgba(126, 125, 117, 0.1);
+  border-bottom: 1px solid rgba(126, 125, 117, 0.1);
+}
+
+.partners::before, .partners::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  z-index: 2;
+}
+
+.partners::before { left: 0; background: linear-gradient(to right, #fff, transparent); }
+.partners::after { right: 0; background: linear-gradient(to left, #fff, transparent); }
+
+.marquee {
+  display: inline-flex;
+  animation: scroll 25s linear infinite;
+  gap: 64px;
+  align-items: center;
+}
+
+.marquee img {
+  height: 36px;
+  width: auto;
+  opacity: 0.4;
+  filter: grayscale(100%);
+  transition: var(--transition);
+}
+
+.marquee img:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Reviews */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+.review-card {
+  background: #fff;
+  padding: 36px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(126, 125, 117, 0.1);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.review-card::before {
+  content: '“';
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 5rem;
+  color: var(--brand-sky-light);
+  font-family: serif;
+  line-height: 1;
+}
+
+.review-user {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.review-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--brand-sky);
+}
+
+.stars {
+  color: var(--brand-gold);
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+.review-text {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.reviewer-name {
+  font-weight: 700;
+  color: var(--brand-taupe);
+  font-size: 1.05rem;
+}
+
+.reviewer-role {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+/* Footer */
+.footer {
+  background: #242526;
+  color: #9ea1a6;
+  padding: 80px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 50px;
+  margin-bottom: 60px;
+}
+
+.footer h4 {
+  color: #fff;
+  margin-bottom: 24px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  position: relative;
+}
+
+.footer h4::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 24px;
+  height: 2px;
+  background: var(--brand-sky);
+}
+
+.footer p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.footer a {
+  font-size: 0.95rem;
+  display: block;
+  margin-bottom: 12px;
+  transition: color 0.2s;
+}
+
+.footer a:hover {
+  color: var(--brand-gold);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 30px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Adaptive Breakdown */
+@media(max-width:992px){
+  .trip-card { flex: 0 0 calc((100% - 30px) / 2); } 
+  .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+}
+
+@media(max-width:768px){
+  .nav-links { display: none; }
+  .hero { min-height: 550px; text-align: center; }
+  .hero p { white-space: normal; } 
+  .search-box {
+    border-radius: var(--radius-md);
+    padding: 12px;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .search-box input {
+    background: #fff;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    text-align: center;
+  }
+  .search-box .btn {
+    width: 100%;
+    border-radius: var(--radius-md);
+  }
+  .slider-bottom-bar { gap: 20px; flex-direction: column-reverse; }
+  .trip-card { flex: 0 0 100%; } 
+  .section { padding: 60px 0; }
+  .section-title h2 { font-size: 2rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <img src="image_609309.png" alt="Silver Sky Travel & Tourism" class="logo-img">
+    </a>
+    <nav class="nav-links">
+      <a href="#destinations">Destinations</a>
+      <a href="#trips">Tours</a>
+      <a href="#services">Services</a>
+      <a href="#partners">Partners</a>
+      <span id="currencyTag" class="currency-indicator">Detecting Location...</span>
+      <a href="#" class="btn">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <h1>
+        <span>Your Journey.</span>
+        <span>Our Commitment.</span>
+        <span class="gold-text">Worldwide.</span>
+      </h1>
+      <p>Experience the world's most breathtaking destinations with the region's premium trusted travel partner.</p>
+      <div class="search-box">
+        <input type="text" placeholder="Where do you want to go? (e.g., Dubai, Maldives)">
+        <button class="btn">Search Destinations</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trending Destinations -->
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="section-title">
+      <h2>Trending Destinations</h2>
+      <p>Explore our highly-curated packages trending this season</p>
+    </div>
+    <div class="dest-grid">
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=600&q=80" alt="Paris"><div class="dest-overlay"><h3>Paris</h3><span>100+ Experiences</span></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1565967511849-76a60a516170?auto=format&fit=crop&w=600&q=80" alt="Singapore"><div class="dest-overlay"><h3>Singapore</h3><span>95+ Experiences</span></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80" alt="Bali"><div class="dest-overlay"><h3>Bali</h3><span>120+ Experiences</span></div></div>
+      <div class="dest-card"><img src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=600&q=80" alt="Bangkok"><div class="dest-overlay"><h3>Bangkok</h3><span>220+ Experiences</span></div></div>
+    </div>
+    <div class="see-all-wrapper">
+      <a href="#" class="see-all">See all global destinations &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Trips Section -->
+<section class="section section-bg" id="trips">
+  <div class="container">
+    
+    <div class="section-title">
+      <h2>Featured Tour Packages</h2>
+      <p>Hand-picked itineraries with exclusive luxury rates</p>
+    </div>
+
+    <div class="trips-slider-container">
+      <div class="trips-grid" id="tripsTrack">
+        <!-- Card 1 -->
+        <div class="trip-card">
+          <div class="trip-img"><img src="https://images.unsplash.com/photo-1489493887464-892be6d1daae?auto=format&fit=crop&w=600&q=80" alt="Malaysia"><div class="trip-badge">Best Seller</div></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>⏱ 10 Days</span><span>★ 4.8 (124 reviews)</span></div>
+            <h3>Ultimate Malaysia Getaway – 9 Nights with Guided Group Tours</h3>
+            <div class="price" data-base-pkr="325000">From ₨ 325,000 <span>/ person</span></div>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="trip-card">
+          <div class="trip-img"><img src="https://images.unsplash.com/photo-1525625293386-3d8b403e0b36?auto=format&fit=crop&w=600&q=80" alt="Phuket"></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>⏱ 5 Days</span><span>★ 4.7 (86 reviews)</span></div>
+            <h3>Phi Phi Islands Complete Day Cruiser Cruise Tour from Phuket</h3>
+            <div class="price" data-base-pkr="18500">From ₨ 18,500 <span>/ person</span></div>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="trip-card">
+          <div class="trip-img"><img src="https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=600&q=80" alt="Arizona"></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>⏱ 5 Days</span><span>★ 4.9 (42 reviews)</span></div>
+            <h3>Centipede Tour - Guided Arizona Sonoran Desert Tour by ATV</h3>
+            <div class="price" data-base-pkr="48000">From ₨ 48,000 <span>/ person</span></div>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="trip-card">
+          <div class="trip-img"><img src="https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=600&q=80" alt="Singapore"></div>
+          <div class="trip-body">
+            <div class="trip-meta"><span>⏱ 15 Days</span><span>★ 5.0 (98 reviews)</span></div>
+            <h3>Akash (BKK-KUL-SIN) Multi-City Regional Explorer</h3>
+            <div class="price" data-base-pkr="450000">From ₨ 450,000 <span>/ person</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slider-bottom-bar">
+      <div class="slider-arrow" id="prevBtn">&#8592;</div>
+      <div class="slider-dots" id="sliderDots"></div>
+      <div class="slider-arrow" id="nextBtn">&#8594;</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Promo Banner -->
+<section class="banner">
+  <div class="container">
+    <h2>Grab up to <span>35% off</span> on Premium Summer Bookings</h2>
+    <p>Exclusive luxury allocations available for a limited window.</p>
+    <a href="#" class="btn btn-accent">Claim Exclusive Discount</a>
+  </div>
+</section>
+
+<!-- Top Attractions -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Iconic Attractions</h2>
+      <p>Skip-the-line passes and curated private tours</p>
+    </div>
+    <div class="attr-grid">
+      <div class="attr-card"><img src="https://images.unsplash.com/photo-1552483770-5f2b2d2edf2e?auto=format&fit=crop&w=400&q=80" alt="Colosseum"><h4>Colosseum</h4><p>22+ Tours</p></div>
+      <div class="attr-card"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt="Eiffel Tower"><h4>Eiffel Tower</h4><p>10+ Tours</p></div>
+      <div class="attr-card"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=400&q=80" alt="Statue of Liberty"><h4>Statue of Liberty</h4><p>15+ Tours</p></div>
+      <div class="attr-card"><img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?auto=format&fit=crop&w=400&q=80" alt="Vatican"><h4>Vatican Museums</h4><p>38+ Tours</p></div>
+      <div class="attr-card"><img src="https://images.unsplash.com/photo-1515516089376-0b4b5378c524?auto=format&fit=crop&w=400&q=80" alt="Louvre"><h4>Louvre Museum</h4><p>18+ Tours</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- End-to-End Solutions Grid -->
+<section class="section section-bg" id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>End-to-End Solutions</h2>
+      <p>A comprehensive ecosystem crafted for the elite modern global explorer</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L14 19v-5.5L21 16z"/></svg>
+        </div>
+        <h3>Air Ticketing</h3>
+        <p>Premium class allocations and flight booking routing options at highly competitive tiers.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+        </div>
+        <h3>Visa Services</h3>
+        <p>Comprehensive filing desk services for 30+ major international global hubs.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11H6v-2h12v2zm0-4H6V8h12v2z"/></svg>
+        </div>
+        <h3>Hotel Reservations</h3>
+        <p>Direct priority booking relations ranging from boutique luxury entries to resort villas.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.27-3.82c.14-.4.51-.68.94-.68h9.56c.43 0 .8.28.94.68L19 11H5z"/></svg>
+        </div>
+        <h3>Chauffeur & Transfers</h3>
+        <p>Private dynamic terminal escorting and global custom luxury transit arrays.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg>
+        </div>
+        <h3>Corporate & MICE</h3>
+        <p>Incentive structures, conference logistics coordination, and comprehensive corporate care.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        </div>
+        <h3>Travel Insurance</h3>
+        <p>Seamless international dynamic medical protection and transit disruption liability shields.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Partners -->
+<section class="partners" id="partners">
+  <div class="marquee">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Qatar_Airways_Logo.svg/320px-Qatar_Airways_Logo.svg.png" alt="Qatar Airways">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Saudia_logo.svg/320px-Saudia_logo.svg.png" alt="Saudia">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/c9/Emirates_logo.svg/320px-Emirates_logo.svg.png" alt="Emirates">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Etihad_Airways_logo.svg/320px-Etihad_Airways_logo.svg.png" alt="Etihad">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Turkish_Airlines_logo.svg/320px-Turkish_Airlines_logo.svg.png" alt="Turkish Airlines">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Qatar_Airways_Logo.svg/320px-Qatar_Airways_Logo.svg.png" alt="Qatar Airways">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Saudia_logo.svg/320px-Saudia_logo.svg.png" alt="Saudia">
+    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/c/c9/Emirates_logo.svg/320px-Emirates_logo.svg.png" alt="Emirates">
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section">
+  <div class="container">
+    <div class="section-title">
+      <h2>What Travelers Say</h2>
+      <p>Premium journeys standardizing industry execution benchmarks</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-user">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80" alt="Sarah">
+          <div>
+            <div class="reviewer-name">Sarah Ahmed</div>
+            <div class="reviewer-role">Lahore, Pakistan</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Silver Sky made our honeymoon to Maldives absolutely seamless. From flights to the overwater villa—everything was perfect."</p>
+      </div>
+      <div class="review-card">
+        <div class="review-user">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Ali">
+          <div>
+            <div class="reviewer-name">Ali Raza</div>
+            <div class="reviewer-role">Karachi, Pakistan</div>
+          </div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Professional visa handling and the best rates on Umrah packages. I recommend them to all my colleagues for corporate travel."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo" style="margin-bottom:20px;">
+          <img src="image_609309.png" alt="Silver Sky Travel & Tourism" class="logo-img" style="filter: brightness(0) invert(1);">
+        </div>
+        <p>Your institutional travel interface for optimized transit management, visa portfolios, premium concierge structures, and curated global journeys.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div>
+        <h4>Core Offerings</h4>
+        <a href="#">Visa Portfolios</a>
+        <a href="#">Corporate MICE</a>
+        <a href="#">Bespoke Leisure</a>
+      </div>
+      <div>
+        <h4>Compliance</h4>
+        <a href="#">Terms of Service</a>
+        <a href="#">Privacy Framework</a>
+        <a href="#">Refund Schemes</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Silver Sky Tourism. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- Dynamic Navigation, Auto-rotation and Currency Logic -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  
+  // --- CAROUSEL SLIDER CONTROLLER LOGIC ---
+  const track = document.getElementById("tripsTrack");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+  const dotsContainer = document.getElementById("sliderDots");
+  const cards = document.querySelectorAll(".trip-card");
+  
+  let currentIndex = 0;
+  const totalCards = cards.length;
+
+  function getCardsPerView() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 992) return 2;
+    return 3;
+  }
+
+  function getMaxIndex() {
+    return Math.max(0, totalCards - getCardsPerView());
+  }
+
+  function setupDots() {
+    dotsContainer.innerHTML = "";
+    const maxIndex = getMaxIndex();
+    for (let i = 0; i <= maxIndex; i++) {
+      const dot = document.createElement("div");
+      dot.classList.add("dot");
+      if (i === currentIndex) dot.classList.add("active");
+      
+      dot.addEventListener("click", () => {
+        currentIndex = i;
+        updateSliderPosition();
+        resetAutoRotation();
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  function updateSliderPosition() {
+    const maxIndex = getMaxIndex();
+    
+    if (currentIndex > maxIndex) {
+      currentIndex = 0; 
+    } else if (currentIndex < 0) {
+      currentIndex = maxIndex;
+    }
+
+    const cardWidth = cards[0].getBoundingClientRect().width;
+    const gap = 30; 
+    const translateValue = currentIndex * (cardWidth + gap);
+    track.style.transform = `translateX(-${translateValue}px)`;
+
+    const dots = document.querySelectorAll(".dot");
+    dots.forEach((dot, index) => {
+      if (index === currentIndex) {
+        dot.classList.add("active");
+      } else {
+        dot.classList.remove("active");
+      }
+    });
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex++;
+    updateSliderPosition();
+    resetAutoRotation();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex--;
+    updateSliderPosition();
+    resetAutoRotation();
+  });
+
+  let autoRotationTimer = setInterval(() => {
+    currentIndex++;
+    updateSliderPosition();
+  }, 60000); 
+
+  function resetAutoRotation() {
+    clearInterval(autoRotationTimer);
+    autoRotationTimer = setInterval(() => {
+      currentIndex++;
+      updateSliderPosition();
+    }, 60000);
+  }
+
+  window.addEventListener("resize", () => {
+    setupDots();
+    updateSliderPosition();
+  });
+
+  setupDots();
+
+
+  // --- CURRENCY REGISTRY PIPELINE ---
+  const currencyRegistry = {
+    "PK": { code: "PKR", symbol: "₨", rate: 1.0 },
+    "US": { code: "USD", symbol: "$", rate: 0.0036 },
+    "GB": { code: "GBP", symbol: "£", rate: 0.0028 },
+    "EU": { code: "EUR", symbol: "€", rate: 0.0033 },
+    "AE": { code: "AED", symbol: "AED ", rate: 0.0132 },
+    "SA": { code: "SAR", symbol: "SR ", rate: 0.0135 },
+    "CA": { code: "CAD", symbol: "CA$", rate: 0.0049 },
+    "AU": { code: "AUD", symbol: "A$", rate: 0.0054 },
+    "IN": { code: "INR", symbol: "₹", rate: 0.30 }
+  };
+  
+  const fallbackProfile = { code: "USD", symbol: "$", rate: 0.0036, country: "Global" };
+  const indicatorElement = document.getElementById("currencyTag");
+  const priceCards = document.querySelectorAll(".price");
+
+  function applyCurrencyTransformation(profile, countryName) {
+    indicatorElement.textContent = `🌐 ${countryName} (${profile.code})`;
+
+    priceCards.forEach(card => {
+      const baseValuePKR = parseFloat(card.getAttribute("data-base-pkr"));
+      if (!isNaN(baseValuePKR)) {
+        const targetValue = baseValuePKR * profile.rate;
+        let structuralString = "";
+        if (targetValue >= 1000) {
+          structuralString = targetValue.toLocaleString(undefined, { maximumFractionDigits: 0 });
+        } else {
+          structuralString = targetValue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        card.innerHTML = `From ${profile.symbol}${structuralString} <span>/ person</span>`;
+      }
+    });
+  }
+
+  fetch("https://ip-api.com/json/?fields=status,country,countryCode")
+    .then(response => {
+      if (!response.ok) throw new Error("Network latency.");
+      return response.json();
+    })
+    .then(data => {
+      if (data && data.status === "success") {
+        const countryIso = data.countryCode;
+        const countryLabel = data.country;
+        let selection = currencyRegistry[countryIso] || { code: "USD", symbol: "$", rate: 0.0036 };
+        applyCurrencyTransformation(selection, countryLabel);
+      } else {
+        applyCurrencyTransformation(fallbackProfile, "Global");
+      }
+    })
+    .catch(error => {
+      console.warn(error);
+      applyCurrencyTransformation(fallbackProfile, "Global");
+    });
+});
+</script>
+</body>
+</html>
